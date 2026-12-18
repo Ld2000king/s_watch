@@ -110,7 +110,7 @@ h2.big em,.hcopy h2 em,.stmt h2 em,.final h2 em{font-style:normal;color:var(--ac
 .trio{position:absolute;left:50%;top:40%;width:0;height:0}
 .tw{position:absolute;width:clamp(150px,19vw,250px);aspect-ratio:2/3;left:0;top:0;display:grid;place-items:center}
 .tw svg{width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
-.tw img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 26px 40px rgba(0,0,0,.35)}
+.tw img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
 .tw.t1{transform:translate(-50%,-50%) translateY(calc((1 - var(--p)) * 6%)) scale(calc(.82 + var(--p) * .18));z-index:2}
 .tw.t0{transform:translate(-50%,-50%) translateX(calc(var(--p) * 92%)) rotate(calc(var(--p) * 9deg)) scale(.82);opacity:calc(var(--p) * 1.6)}
 .tw.t2{transform:translate(-50%,-50%) translateX(calc(var(--p) * -92%)) rotate(calc(var(--p) * -9deg)) scale(.82);opacity:calc(var(--p) * 1.6)}
@@ -143,7 +143,7 @@ h2.big em,.hcopy h2 em,.stmt h2 em,.final h2 em{font-style:normal;color:var(--ac
 .car::-webkit-scrollbar{display:none}
 .ci{flex:none;width:clamp(200px,26vw,280px);scroll-snap-align:center;border:0;background:none;padding:0;text-align:center;transform:translateY(calc(var(--ad,0) * 44px)) rotate(calc(var(--d,0) * 6deg)) scale(calc(1 - var(--ad,0) * .12));opacity:calc(1 - var(--ad,0) * .3);transition:transform .12s linear}
 .ciph{position:relative;aspect-ratio:3/4;border-radius:var(--r-card);background:radial-gradient(circle at 50% 40%,var(--raised),var(--surface) 70%);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;transition:border-color .2s}
-.ciph>svg{height:84%;width:auto}.ciph>img{width:100%;height:100%;object-fit:cover}
+.ciph>svg{height:84%;width:auto}.ciph>img{width:84%;height:88%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35))}
 .ci[aria-pressed=true] .ciph{border-color:var(--accent)}
 .ci .cit{display:flex;justify-content:center;gap:10px;align-items:baseline;margin-top:14px;flex-wrap:wrap}
 .ci b{font-weight:700}
@@ -159,7 +159,7 @@ h2.big em,.hcopy h2 em,.stmt h2 em,.final h2 em{font-style:normal;color:var(--ac
 /* configurator */
 .cfgg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .cfgpic{position:relative;aspect-ratio:1;border-radius:calc(var(--r-card) + 8px);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--accent) 22%,var(--raised)),var(--surface) 72%);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden}
-.cfgpic>svg{height:82%;width:auto;filter:drop-shadow(0 24px 28px rgba(0,0,0,.35))}.cfgpic>img{width:100%;height:100%;object-fit:cover}
+.cfgpic>svg{height:82%;width:auto;filter:drop-shadow(0 24px 28px rgba(0,0,0,.35))}.cfgpic>img{width:80%;height:86%;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(0,0,0,.35))}
 .cfgside h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px}
 .cfgside .price{font-size:1.5rem}
 .cfgside .desc{color:var(--muted);margin:14px 0 24px;max-width:46ch}
@@ -314,7 +314,7 @@ button.row:active,.row[data-ed]:active{background:var(--raised)}
 .row .chev{color:var(--faint);transform:scaleX(-1)}
 .row .val{color:var(--muted);font-size:.88rem}
 .row .tile.img{background:var(--raised);overflow:hidden;width:48px;height:48px}
-.row .tile.img svg{height:90%;width:auto}.row .tile.img img{width:100%;height:100%;object-fit:cover}
+.row .tile.img svg{height:90%;width:auto}.row .tile.img img{width:100%;height:100%;object-fit:contain}
 .dim{opacity:.4;pointer-events:none}
 .need{display:inline-block;font-size:.72rem;font-weight:600;color:var(--acc-ink);background:var(--soft);border-radius:var(--r-chip);padding:1px 8px;margin-inline-start:6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:18px 8px}
@@ -414,7 +414,7 @@ details .edf{margin-top:12px;grid-template-columns:1fr 1fr 1fr}
 .bi-ready .bi-skip{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ph{position:relative;aspect-ratio:1/1.05;border-radius:calc(var(--r-card) - 8px);background:var(--raised);display:grid;place-items:center;overflow:hidden}
-.ph>svg{height:86%;width:auto}.ph>img{width:100%;height:100%;object-fit:cover}
+.ph>svg{height:86%;width:auto}.ph>img{width:88%;height:90%;object-fit:contain}
 .mini{background:var(--bg)}
 .mini .mh .logo{font-size:.95rem}
 .mini .mb h4 em{font-style:normal;color:var(--acc-ink)}
@@ -579,7 +579,7 @@ details .edf{margin-top:12px;grid-template-columns:1fr 1fr 1fr}
 
  <footer class="ft">
   <div class="wrap ftg">
-   <div><span class="logo">VINCHI<i>.</i></span><p class="note" style="margin-top:10px;max-width:32ch">שעוני יד אוטומטיים וקוורץ, במשלוח עד הבית.</p></div>
+   <div><span class="logo">VINCHI<i>.</i></span><p class="note" style="margin-top:10px;max-width:32ch">שעוני קרמיקה בשמונה צבעים, במשלוח עד הבית.</p></div>
    <div><h4>חנות</h4><ul><li><button data-to="collection">הקולקציה</button></li><li><button data-to="inside">מבפנים</button></li><li><button data-to="specs">מפרט</button></li></ul></div>
    <div><h4>שירות</h4><ul><li><button data-to="faq">משלוחים והחזרות</button></li><li><button data-to="faq">אחריות שנתיים</button></li><li><button data-to="faq">איזה קוטר מתאים</button></li></ul></div>
    <div><h4>יצירת קשר</h4><ul><li id="fMail" dir="ltr" style="text-align:end"></li><li class="num">050-555-0142</li><li><button id="replay">הצגת מסך הפתיחה</button></li></ul></div>
@@ -658,38 +658,37 @@ details .edf{margin-top:12px;grid-template-columns:1fr 1fr 1fr}
 
 <script>
 {
-const K='vinchi-v1',INTRO='vinchi-intro-seen';
-const METAL={steel:['#eef0f2','#8a9097','פלדה'],gold:['#f3dfa6','#a8823c','זהב'],rose:['#f2c7b3','#a86e58','רוז גולד'],black:['#5a5a5e','#141416','שחור מט']};
-const DIAL={green:['#2c6b58','#0f3229','ירוק'],black:['#2b2b2e','#060607','שחור'],blue:['#2c5ea8','#0c2348','כחול'],white:['#ffffff','#e3e3df','לבן'],champ:['#f1e2bb','#c8ad72','שמפניה'],pearl:['#fbf6f2','#dcd2e3','צדף'],grey:['#7d848a','#3b4045','אפור']};
+const K='vinchi-v2',INTRO='vinchi-intro-seen';
+const METAL={cpink:['#f6dbe8','#caa0b6','קרמיקה ורודה'],csand:['#f3e0c8','#c8a985','קרמיקה בז׳'],cblack:['#3b3b3e','#0c0c0d','קרמיקה שחורה'],cwhite:['#ffffff','#d6d6d6','קרמיקה לבנה'],cgreen:['#3f7a4d','#173b22','קרמיקה ירוקה'],steel:['#eef0f2','#8a9097','פלדה'],gold:['#f3dfa6','#a8823c','זהב'],rose:['#f2c7b3','#a86e58','רוז גולד'],black:['#5a5a5e','#141416','שחור מט']};
+const DIAL={pinkwave:['#f59ac6','#d4508f','ורוד גלי'],orangewave:['#f2a443','#c06512','כתום גלי'],zebra:['#f4f4f4','#0d0d0d','זברה שחור־לבן'],bordo:['#951f2c','#4a0b12','בורדו מפוספס'],greenwave:['#2e7a4a','#0f3a21','ירוק גלי'],cocoa:['#b4602a','#3a1707','חום שוקולד'],onyx:['#3a3a3c','#0b0b0c','שחור מפוספס'],taupe:['#ad9c8d','#6b5e53','טאופ מפוספס'],green:['#2c6b58','#0f3229','ירוק'],black:['#2b2b2e','#060607','שחור'],blue:['#2c5ea8','#0c2348','כחול'],white:['#ffffff','#e3e3df','לבן'],champ:['#f1e2bb','#c8ad72','שמפניה'],pearl:['#fbf6f2','#dcd2e3','צדף'],grey:['#7d848a','#3b4045','אפור']};
 const STRAP={bracelet:'צמיד מתכת',brown:'עור חום',black:'עור שחור',rubber:'גומי',mesh:'רשת',navy:'בד כחול'};
 const STRAPC={brown:['#8a5a36','#5b371d'],black:['#2b2b2b','#0f0f0f'],rubber:['#2f3a3a','#131a1a'],navy:['#24375e','#121d36']};
-const CATS={men:'גברים',women:'נשים',sport:'ספורט',classic:'קלאסי'};
+const CATS={wave:'חוגת גלים',line:'חוגת פסים'};
 const STATUS={new:['חדשה','s-new'],ship:['נשלחה','s-ship'],done:['נמסרה','s-done'],cancel:['בוטלה','s-cancel']};
 const ACC=[['ענבר','#E8913A'],['טורקיז','#2BB3A8'],['ורוד','#E0679A'],['ירוק','#4FB477'],['כחול','#6C93F5']];
 const TS=[['קטן',.9,12],['רגיל',1,15],['גדול',1.12,18],['גדול מאוד',1.25,21]];
 const UIS={rounded:'מעוגל',soft:'רך',crisp:'חד'};
 const FIELDS={accent:'צבע החנות',ui:'סגנון',ts:'גודל טקסט',annOn:'פס הודעה',ann:'טקסט ההודעה',title:'כותרת ראשית',titleAcc:'המשך הכותרת בצבע',sub:'משפט פתיחה',feat:'שעון מוביל',saleOn:'מחירי מבצע',badgeOn:'תג אחוז הנחה',free:'סף משלוח חינם',email:'מייל ליצירת קשר'};
-const DEF={ann:'משלוח חינם מעל ₪500 · עד 6 תשלומים',annOn:true,title:'הזמן שלכם,',titleAcc:'על היד.',sub:'אוטומטיים וקוורץ בקייס פלדה, זהב ורוז גולד. אחריות שנתיים ו־30 יום להחזרה.',free:500,feat:1,email:'hello@vinchi.co.il',accent:0,ui:'rounded',ts:1,saleOn:true,badgeOn:true};
+const DEF={ann:'משלוח חינם מעל ₪500 · עד 6 תשלומים',annOn:true,title:'הזמן שלכם,',titleAcc:'על היד.',sub:'קרמיקה מט בשמונה צבעים, זכוכית ספיר וחלון תאריך. אחריות שנתיים ו־30 יום להחזרה.',free:500,feat:6,email:'hello@vinchi.co.il',accent:0,ui:'rounded',ts:1,saleOn:true,badgeOn:true};
 const seed=()=>({settings:{...DEF},subs:[],cart:[],gallery:[],
  products:[
-  {id:1,name:'מרידיאן 40',cat:'men',move:'אוטומטי',size:40,metal:'steel',dial:'green',strap:'bracelet',price:1890,sale:1590,stock:12,on:true,desc:'מנגנון אוטומטי עם רזרבה של 40 שעות, זכוכית ספיר ועמידות למים 100 מטר.'},
-  {id:2,name:'אוריון כרונו',cat:'men',move:'כרונוגרף קוורץ',size:42,metal:'black',dial:'black',strap:'brown',price:2290,sale:0,stock:5,on:true,chrono:true,desc:'כרונוגרף עם שלושה תת־חוגים ומחוגים זוהרים, ברצועת עור.'},
-  {id:3,name:'לונה מינימל',cat:'women',move:'קוורץ',size:32,metal:'rose',dial:'white',strap:'mesh',price:990,sale:790,stock:20,on:true,desc:'חוגה נקייה ודקה, רצועת רשת עם סגירה מגנטית.'},
-  {id:4,name:'ים עמוק 300',cat:'sport',move:'אוטומטי',size:42,metal:'steel',dial:'blue',strap:'rubber',price:1490,sale:0,stock:3,on:true,bezel:'#14284d',desc:'שעון צלילה עם בזל מסתובב חד־כיווני ועמידות למים 300 מטר.'},
-  {id:5,name:'שחר קלאסיק',cat:'classic',move:'קוורץ',size:39,metal:'gold',dial:'champ',strap:'black',price:1190,sale:0,stock:9,on:true,desc:'קלאסי ודק לערב ולמשרד, אינדקסים מוזהבים.'},
-  {id:6,name:'נובה ספורט',cat:'sport',move:'קוורץ',size:41,metal:'black',dial:'grey',strap:'rubber',price:790,sale:0,stock:0,on:true,desc:'קל ועמיד לאימון, עם רצועת גומי נושמת.'},
-  {id:7,name:'אטלס GMT',cat:'men',move:'אוטומטי GMT',size:41,metal:'steel',dial:'black',strap:'bracelet',price:2490,sale:2190,stock:4,on:true,bezel:'#8c1d18',desc:'מחוג אזור זמן שני לנוסעים, בזל דו־צבעי.'},
-  {id:8,name:'פרל',cat:'women',move:'קוורץ',size:30,metal:'gold',dial:'pearl',strap:'bracelet',price:1290,sale:0,stock:7,on:true,desc:'חוגת צדף בקייס זהב, צמיד עדין עם אבזם פרפר.'},
-  {id:9,name:'ורדן 38',cat:'classic',move:'אוטומטי',size:38,metal:'steel',dial:'white',strap:'navy',price:1350,sale:0,stock:11,on:true,desc:'חוגה לבנה עם ספרות רומיות ורצועת בד, גב שקוף.'}],
+  {id:1,name:'רוז',cat:'wave',move:'קוורץ',size:40,metal:'cpink',dial:'pinkwave',strap:'bracelet',price:890,sale:0,stock:12,on:true,img:'img/pink.webp',desc:'חוגה ורודה בדוגמת גלים על קרמיקה ורודה רכה. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:2,name:'סהרה',cat:'wave',move:'קוורץ',size:40,metal:'csand',dial:'orangewave',strap:'bracelet',price:890,sale:790,stock:8,on:true,img:'img/sand.webp',desc:'חוגה כתומה בגלים על קרמיקה בצבע חול. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:3,name:'זברה',cat:'wave',move:'קוורץ',size:40,metal:'cblack',dial:'zebra',strap:'bracelet',price:890,sale:0,stock:10,on:true,img:'img/zebra.webp',desc:'גלים בשחור־לבן על קרמיקה שחורה מט. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:4,name:'בורדו',cat:'line',move:'קוורץ',size:40,metal:'cwhite',dial:'bordo',strap:'bracelet',price:890,sale:0,stock:6,on:true,img:'img/bordo.webp',desc:'חוגת בורדו מפוספסת על קרמיקה לבנה. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:5,name:'יער',cat:'wave',move:'קוורץ',size:40,metal:'cgreen',dial:'greenwave',strap:'bracelet',price:890,sale:790,stock:9,on:true,img:'img/green.webp',desc:'גלים בירוק מנטה על קרמיקה ירוקה עמוקה. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:6,name:'קקאו',cat:'line',move:'קוורץ',size:40,metal:'cblack',dial:'cocoa',strap:'bracelet',price:890,sale:0,stock:14,on:true,img:'img/cocoa.webp',desc:'חוגה בגוון חום־שוקולד בהדרגה, על קרמיקה שחורה. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:7,name:'אוניקס',cat:'line',move:'קוורץ',size:40,metal:'cwhite',dial:'onyx',strap:'bracelet',price:890,sale:0,stock:7,on:true,img:'img/onyx.webp',desc:'חוגה שחורה מפוספסת על קרמיקה לבנה. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'},
+  {id:8,name:'טאופ',cat:'line',move:'קוורץ',size:40,metal:'cwhite',dial:'taupe',strap:'bracelet',price:890,sale:0,stock:5,on:true,img:'img/taupe.webp',desc:'חוגת טאופ שקטה על קרמיקה לבנה. קייס וצמיד קרמיקה מט, זכוכית ספיר וחלון תאריך.'}],
  orders:[
-  {id:1048,name:'דנה לוי',city:'תל אביב',items:[[3,1]],total:790,status:'new',date:'2026-12-18'},
-  {id:1047,name:'יוסי כהן',city:'חיפה',items:[[1,1]],total:1590,status:'new',date:'2026-12-17'},
-  {id:1046,name:'מיכל אברהם',city:'ירושלים',items:[[8,1],[3,1]],total:2080,status:'ship',date:'2026-12-16'},
-  {id:1045,name:'רון שטרן',city:'רמת גן',items:[[7,1]],total:2190,status:'ship',date:'2026-12-15'},
-  {id:1044,name:'נועה פרץ',city:'באר שבע',items:[[5,1]],total:1190,status:'done',date:'2026-12-14'},
-  {id:1043,name:'אבי מזרחי',city:'נתניה',items:[[4,1]],total:1490,status:'done',date:'2026-12-13'},
-  {id:1042,name:'שירה גולן',city:'הרצליה',items:[[2,1]],total:2290,status:'done',date:'2026-12-12'},
-  {id:1041,name:'עומר דוד',city:'אשדוד',items:[[6,2]],total:1580,status:'cancel',date:'2026-12-12'}]});
+  {id:1048,name:'דנה לוי',city:'תל אביב',items:[[1,1]],total:890,status:'new',date:'2026-12-18'},
+  {id:1047,name:'יוסי כהן',city:'חיפה',items:[[6,1]],total:890,status:'new',date:'2026-12-17'},
+  {id:1046,name:'מיכל אברהם',city:'ירושלים',items:[[8,1],[1,1]],total:1780,status:'ship',date:'2026-12-16'},
+  {id:1045,name:'רון שטרן',city:'רמת גן',items:[[3,1]],total:890,status:'ship',date:'2026-12-15'},
+  {id:1044,name:'נועה פרץ',city:'באר שבע',items:[[2,1]],total:790,status:'done',date:'2026-12-14'},
+  {id:1043,name:'אבי מזרחי',city:'נתניה',items:[[5,1]],total:790,status:'done',date:'2026-12-13'},
+  {id:1042,name:'שירה גולן',city:'הרצליה',items:[[7,1]],total:890,status:'done',date:'2026-12-12'},
+  {id:1041,name:'עומר דוד',city:'אשדוד',items:[[4,2]],total:1780,status:'cancel',date:'2026-12-12'}]});
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.products)S=seed();
 S.settings={...DEF,...S.settings};S.subs=S.subs||[];S.cart=S.cart||[];S.gallery=S.gallery||[];
@@ -698,7 +697,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ils=n=>'₪'+Math.round(n).toLocaleString('he-IL');
 const P=id=>S.products.find(p=>p.id==id);
-const okImg=s=>typeof s==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,/.test(s);
+const okImg=s=>typeof s==='string'&&(/^data:image\/(png|jpe?g|webp|gif);base64,/.test(s)||/^img\/[a-z0-9-]+\.webp$/.test(s));
 const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.documentElement;
@@ -1050,7 +1049,7 @@ function edPreview(){
  $('edRm').hidden=!okImg(ed.img);
 }
 function openEditor(id){
- const p=id?P(id):{name:'',cat:'men',move:'אוטומטי',size:40,metal:'steel',dial:'green',strap:'brown',price:'',sale:0,stock:10,desc:''};
+ const p=id?P(id):{name:'',cat:'wave',move:'קוורץ',size:40,metal:'cblack',dial:'zebra',strap:'bracelet',price:'',sale:0,stock:10,desc:''};
  ed={id,img:p.img||null};
  $('edTitle').textContent=id?p.name:'שעון חדש';$('edSave').textContent=id?'שמירת השעון':'הוספה לחנות';$('edDel').hidden=!id;delete $('edDel').dataset.sure;$('edDel').textContent='מחיקת השעון';
  $('edName').value=p.name;$('edPrice').value=p.price;$('edSale').value=p.sale||'';$('edStock').value=p.stock;$('edMove').value=p.move;$('edSize').value=p.size;$('edDesc').value=p.desc;$('edErr').textContent='';
@@ -1169,7 +1168,7 @@ function mountBubbleIntro(host,opts){
 let unmount=null;
 function showIntro(){
  const host=$('introHost');host.hidden=false;host.classList.remove('bye');if(unmount)unmount();
- unmount=mountBubbleIntro(host,{name:'vinchi',headline:'הזמן שלכם,<br/><span class="bi-accent">על היד.</span>',welcome:'ברוכים הבאים',subtitle:'שעוני יד אוטומטיים וקוורץ, במשלוח עד הבית.',hint:'החליקו למעלה לכניסה',
+ unmount=mountBubbleIntro(host,{name:'vinchi',headline:'הזמן שלכם,<br/><span class="bi-accent">על היד.</span>',welcome:'ברוכים הבאים',subtitle:'שעוני קרמיקה בשמונה צבעים, במשלוח עד הבית.',hint:'החליקו למעלה לכניסה',
   buttons:[{id:'shop',label:'כניסה לחנות',icon:'⌚',dark:true},{id:'owner',label:'ניהול החנות',icon:'🔑'}],emoji:['⌚','⏱️','🕰️','✨'],
   onEnter:id=>{try{sessionStorage.setItem(INTRO,'1')}catch(e){}setMode(id);host.classList.add('bye');setTimeout(()=>{if(unmount){unmount();unmount=null}host.hidden=true},460)}});
 }
