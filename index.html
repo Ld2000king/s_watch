@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אורבן שעונים</title>
+<meta name="claude:search" content="חנות שעונים אונליין בעברית עם שני מצבים: מצב לקוח עם קטלוג, סינון, עגלה וקופה, ומצב בעל האתר עם לוח בקרה, ניהול מוצרים, הזמנות והגדרות חנות. עיצוב יוקרתי בירוק עמוק ושמפניה עם איורי שעונים. Watch e-commerce storefront and admin panel prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1714);--soft:light-dark(#f3f5f2,#12221e);--ink:light-dark(#12201c,#eef2ee);--mute:light-dark(#5a6a64,#9fb0a9);
+--deep:#10302a;--deep2:#173f37;--gold:#c9a86a;--gold2:#e7d3a4;--line:light-dark(#dfe5e1,#23362f);--red:#b3261e;--ok:#2f7d4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.btn{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#1a1405;font-weight:700}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn.dark{background:var(--deep);color:#fff}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:inherit;border-radius:50%;position:relative}
+.icon svg{width:22px;height:22px}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+
+/* mode switch */
+.mode{background:#07130f;color:#cfd8d3;font-size:14px}
+.mode .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:44px;flex-wrap:wrap}
+.seg{display:flex;background:#16241f;border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#cfd8d3}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1405;font-weight:700}
+
+/* SHOP */
+.ann{background:var(--gold);color:#1a1405;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+header.top{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{font-family:"Frank Ruhl Libre",serif;font-size:28px;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--gold);display:inline-block}
+nav.cats{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav.cats button{background:none;border:0;color:#dfe8e3;min-height:44px;padding:0 12px;white-space:nowrap}
+nav.cats button.on{color:var(--gold2);box-shadow:inset 0 -2px var(--gold)}
+.badge{position:absolute;top:4px;left:2px;background:var(--gold);color:#1a1405;font-size:12px;font-weight:700;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:760px){nav.cats{display:none}}
+
+.hero{background:radial-gradient(120% 90% at 20% 40%,#1f5246 0%,var(--deep) 55%,#0a201b 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(560px,72vh);padding-block:32px}
+.hero h1{font-size:clamp(36px,5.4vw,60px)}
+.hero p{color:#cfe0d8;font-size:18px;max-width:34ch;margin:18px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .art{position:relative;display:grid;place-items:center}
+.hero .art svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.hero .art .ring{position:absolute;inset:8% 10%;border-radius:50%;border:1px solid rgba(231,211,164,.25)}
+.hero .tag{position:absolute;bottom:8%;inset-inline-start:2%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:14px;padding:10px 14px;font-size:14px}
+.hero .tag b{display:block;font-size:18px;color:var(--gold2)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero .art{order:-1}.hero .art svg{width:240px}}
+
+.trust{background:var(--soft);border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:20px}
+.trust div{display:flex;gap:10px;align-items:center;font-size:15px}
+.trust svg{flex:none;width:28px;height:28px;color:var(--deep2)}
+:root[data-theme=dark] .trust svg{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .trust svg{color:var(--gold)}}
+@media(max-width:760px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.shop{padding-block:48px}
+.bar{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.bar h2{font-size:clamp(28px,3.6vw,40px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input{width:200px}.tools select{width:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:var(--soft);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:1px solid transparent;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card .pic{aspect-ratio:1/1.05;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 45%,light-dark(#ffffff,#1b302a),transparent 70%)}
+.card .pic svg{height:86%;width:auto}
+.card .sale{position:absolute;top:12px;inset-inline-start:12px;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.card .new{position:absolute;top:12px;inset-inline-start:12px;background:var(--deep);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px}
+.card .out{position:absolute;inset:auto 0 0;background:rgba(0,0,0,.6);color:#fff;text-align:center;font-size:14px;padding:4px}
+.card .info{padding:14px 16px 18px;display:grid;gap:2px}
+.card h3{font-size:20px}
+.card small{color:var(--mute);font-size:14px}
+.price{display:flex;gap:8px;align-items:baseline;margin-top:6px;font-weight:700;font-size:18px}
+.price s{color:var(--mute);font-weight:400;font-size:15px}
+.price .now{color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+
+.story{background:var(--deep);color:#fff}
+.story .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:56px}
+.story b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:44px;color:var(--gold2);line-height:1}
+.story p{margin:8px 0 0;color:#cfe0d8}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
+
+footer{background:#07130f;color:#aab9b2;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px;padding-block:44px}
+footer h4{color:#fff;margin:0 0 10px;font-size:16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer .logo{font-size:24px}
+footer .copy{border-top:1px solid #1c2c26;text-align:center;padding:14px;font-size:13px}
+.news{display:flex;gap:8px;margin-top:12px}.news input{background:#0f1f1a;border-color:#2a3d36;color:#fff}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(5,12,10,.55);z-index:50;display:none}
+.scrim.open{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:var(--bg);z-index:60;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .25s,visibility .25s;visibility:hidden;box-shadow:0 0 40px rgba(0,0,0,.3)}
+[dir=rtl] .drawer{inset-inline-end:auto;left:0}
+.drawer.open{transform:none;visibility:visible}
+.drawer header,.modal header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 12px 8px;border-bottom:1px solid var(--line)}
+.drawer h3,.modal h3{font-size:24px}
+.lines{flex:1;overflow:auto;padding:8px 16px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line svg{width:64px;height:76px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sum{padding:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum .row{display:flex;justify-content:space-between}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
+.modal{position:fixed;z-index:60;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:20px;display:none}
+.modal.open{display:block}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px}
+.pd .pic{background:var(--soft);border-radius:16px;display:grid;place-items:center;padding:20px}
+.pd .pic svg{height:340px;max-width:100%}
+.pd h2{font-size:36px}
+.pd dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0;font-size:15px}.pd dt{color:var(--mute)}.pd dd{margin:0}
+@media(max-width:640px){.pd{grid-template-columns:1fr}.pd .pic svg{height:240px}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px}.form .full{grid-column:1/-1}
+@media(max-width:520px){.form{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--deep);color:#fff;padding:12px 20px;border-radius:999px;z-index:80;transition:transform .25s}
+.toast.show{transform:translateX(-50%)}
+
+/* OWNER */
+.admin{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 44px);background:var(--soft)}
+.side{background:var(--deep);color:#dfe8e3;padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.side .logo{padding:0 10px 18px;font-size:24px}
+.side button{display:flex;gap:10px;align-items:center;text-align:start;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:transparent;color:inherit}
+.side button.on{background:rgba(231,211,164,.14);color:var(--gold2);font-weight:700}
+.side .sp{flex:1}
+.side small{color:#8fa39b;padding:0 14px;font-size:13px}
+.main{padding:28px max(3vw,16px);display:grid;gap:20px;align-content:start}
+.main>header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.main h1{font-size:clamp(30px,3.4vw,42px)}
+.main .sub{color:var(--mute);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{background:var(--bg);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi b{display:block;font-size:30px;font-family:"Frank Ruhl Libre",serif;margin-top:4px}
+.kpi.hl{background:var(--deep);color:#fff;border-color:var(--deep)}.kpi.hl span{color:#bcd0c7}.kpi.hl b{color:var(--gold2)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--bg);border-radius:16px;border:1px solid var(--line);padding:18px}
+.panel h2{font-size:22px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+.bars{display:grid;gap:10px}
+.bars .r{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:14px}
+.bars .t{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--deep2);border-radius:6px}
+.bars .r:first-child .t i{background:var(--gold)}
+.days{display:flex;align-items:end;gap:8px;height:160px;padding-top:10px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end;font-size:13px;color:var(--mute)}
+.days i{width:100%;max-width:42px;background:var(--deep2);border-radius:6px 6px 2px 2px}
+.days div:last-child i{background:var(--gold)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--mute);font-weight:500;font-size:14px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input,td select{min-height:38px;padding:4px 8px}
+td input.n{width:96px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500}
+.s-new{background:#fff1d6;color:#7a5200}.s-ship{background:#dcebff;color:#0b4f8a}.s-done{background:#dff3e6;color:#1d6b3d}.s-cancel{background:#fde2e0;color:#8c1d18}
+.thumb{width:44px;height:52px}
+.prodrow{display:flex;gap:10px;align-items:center}
+.sw{position:relative;display:inline-block;width:44px;height:26px}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;min-height:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s}
+.sw span::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span::after{right:21px}
+.sw input:focus-visible+span{outline:2px solid var(--gold)}
+.del{border:0;background:none;color:var(--red);min-height:38px;padding:0 8px}
+.addf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;align-items:end}
+.preview{display:flex;gap:16px;align-items:center}
+.preview svg{width:90px;height:110px}
+.low{color:var(--red);font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.admin{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px;gap:4px;position:sticky;top:0;z-index:5}.side .logo,.side .sp,.side small{display:none}.side button{flex:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="mode"><div class="wrap">
+  <span>אב־טיפוס · בחרו תצוגה</span>
+  <div class="seg" role="group" aria-label="מצב תצוגה">
+    <button id="m-shop" aria-pressed="true">מצב לקוח</button>
+    <button id="m-owner" aria-pressed="false">מצב בעל האתר</button>
+  </div>
+</div></div>
+
+<!-- ============ CUSTOMER ============ -->
+<div id="shopView">
+  <div class="ann" id="annText"></div>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="#shop"><i></i>אורבן</a>
+    <nav class="cats" id="nav"></nav>
+    <button class="icon" id="openCart" aria-label="עגלת קניות">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+      <span class="badge" id="cartCount">0</span>
+    </button>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="cta">
+        <button class="btn" id="heroShop">לקולקציה</button>
+        <button class="btn ghost" id="heroFeat">השעון החדש</button>
+      </div>
+    </div>
+    <div class="art"><div class="ring"></div><div id="heroArt"></div>
+      <div class="tag" id="heroTag"></div></div>
+  </div></section>
+
+  <section class="trust"><div class="wrap" id="trust"></div></section>
+
+  <section class="shop" id="catalog"><div class="wrap">
+    <div class="bar">
+      <h2>הקולקציה</h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="חיפוש שעון" aria-label="חיפוש">
+        <select id="sort" aria-label="מיון">
+          <option value="feat">מומלצים</option>
+          <option value="low">מחיר: מהנמוך</option>
+          <option value="high">מחיר: מהגבוה</option>
+          <option value="sale">במבצע קודם</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:16px">המוצרים, המחירים וההזמנות כאן הם נתוני דוגמה.</p>
+  </div></section>
+
+  <section class="story"><div class="wrap">
+    <div><b>שנתיים</b><p>אחריות יצרן מלאה על כל שעון, כולל מנגנון וזכוכית.</p></div>
+    <div><b>30 יום</b><p>החזרה או החלפה בלי שאלות, השעון חוזר באריזה המקורית.</p></div>
+    <div><b>עד 6 תשלומים</b><p>ללא ריבית בכרטיס אשראי, משלוח עד הבית בתוך 3 ימי עסקים.</p></div>
+  </div></section>
+
+  <footer>
+    <div class="wrap">
+      <div><a class="logo" href="#shop"><i></i>אורבן</a>
+        <p>שעונים מעוצבים לכל יום ולכל אירוע, ישירות אליכם.</p>
+        <form class="news" id="news"><input id="newsMail" type="email" placeholder="אימייל לעדכונים" aria-label="אימייל"><button class="btn">הרשמה</button></form>
+      </div>
+      <div><h4>קטגוריות</h4><ul id="fcats"></ul></div>
+      <div><h4>שירות</h4><ul><li>משלוחים והחזרות</li><li>אחריות</li><li>מדריך מידות רצועה</li><li>שאלות נפוצות</li></ul></div>
+      <div><h4>יצירת קשר</h4><ul><li>טלפון 03-555-0142</li><li>וואטסאפ 050-555-0142</li><li>א׳–ה׳ 9:00–18:00</li></ul></div>
+    </div>
+    <div class="copy">© 2026 אורבן שעונים · אב־טיפוס לדוגמה</div>
+  </footer>
+</div>
+
+<!-- ============ OWNER ============ -->
+<div id="ownerView" hidden>
+  <div class="admin">
+    <aside class="side" id="side">
+      <span class="logo"><i></i>אורבן · ניהול</span>
+      <button data-t="dash" class="on">סקירה</button>
+      <button data-t="prods">מוצרים</button>
+      <button data-t="orders">הזמנות</button>
+      <button data-t="settings">הגדרות חנות</button>
+      <span class="sp"></span>
+      <small>השינויים נשמרים בדפדפן הזה בלבד</small>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" aria-label="עגלה">
+  <header><h3>העגלה שלך</h3><button class="icon" data-close aria-label="סגירה">✕</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum"></div>
+</aside>
+<div class="modal" id="pModal" role="dialog" aria-modal="true"></div>
+<div class="modal" id="coModal" role="dialog" aria-modal="true">
+  <header><h3>השלמת הזמנה</h3><button class="icon" data-close aria-label="סגירה">✕</button></header>
+  <form class="form" id="coForm">
+    <label>שם מלא<input id="coName" required autocomplete="name"></label>
+    <label>טלפון<input id="coPhone" required inputmode="tel" autocomplete="tel"></label>
+    <label class="full">כתובת למשלוח<input id="coAddr" required autocomplete="street-address"></label>
+    <label>עיר<input id="coCity" required></label>
+    <label>הערה לשליח<input id="coNote"></label>
+    <p class="full note">באב־טיפוס אין סליקה: ההזמנה נשמרת ומופיעה במצב בעל האתר.</p>
+    <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <b id="coTotal"></b><button class="btn dark">אישור הזמנה</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const K='orvane-v1';
+const METAL={steel:['#eef0f2','#8a9097','פלדה'],gold:['#f3dfa6','#a8823c','זהב'],rose:['#f2c7b3','#a86e58','רוז גולד'],black:['#5a5a5e','#141416','שחור מט']};
+const DIAL={green:['#2c6b58','#0f3229','ירוק'],black:['#2b2b2e','#060607','שחור'],blue:['#2c5ea8','#0c2348','כחול'],white:['#ffffff','#e3e3df','לבן'],champ:['#f1e2bb','#c8ad72','שמפניה'],pearl:['#fbf6f2','#dcd2e3','צדף'],grey:['#7d848a','#3b4045','אפור']};
+const STRAP={bracelet:'צמיד מתכת',brown:'עור חום',black:'עור שחור',rubber:'גומי',mesh:'רשת',navy:'בד כחול'};
+const STRAPC={brown:['#8a5a36','#5b371d'],black:['#2b2b2b','#0f0f0f'],rubber:['#2f3a3a','#131a1a'],navy:['#24375e','#121d36']};
+const CATS={men:'גברים',women:'נשים',sport:'ספורט',classic:'קלאסי'};
+const STATUS={new:['חדשה','s-new'],ship:['נשלחה','s-ship'],done:['נמסרה','s-done'],cancel:['בוטלה','s-cancel']};
+
+const seed=()=>({
+ settings:{ann:'משלוח חינם בהזמנה מעל ₪500 · עד 6 תשלומים ללא ריבית',title:'זמן שנראה כמו שאתם',sub:'שעונים אוטומטיים וקוורץ בעיצוב נקי, עם אחריות שנתיים ומשלוח עד הבית.',free:500,feat:1},
+ products:[
+  {id:1,name:'מרידיאן 40',cat:'men',move:'אוטומטי',size:40,metal:'steel',dial:'green',strap:'bracelet',price:1890,sale:1590,stock:12,on:true,isNew:true,desc:'מנגנון אוטומטי עם רזרבה של 40 שעות, זכוכית ספיר ועמידות למים 100 מטר.'},
+  {id:2,name:'אוריון כרונו',cat:'men',move:'כרונוגרף קוורץ',size:42,metal:'black',dial:'black',strap:'brown',price:2290,sale:0,stock:5,on:true,chrono:true,desc:'כרונוגרף עם שלושה תת־חוגים ומחוגים זוהרים, ברצועת עור איטלקי.'},
+  {id:3,name:'לונה מינימל',cat:'women',move:'קוורץ',size:32,metal:'rose',dial:'white',strap:'mesh',price:990,sale:790,stock:20,on:true,desc:'חוגה נקייה ודקה, רצועת רשת עם סגירה מגנטית שמתאימה לכל פרק כף יד.'},
+  {id:4,name:'ים עמוק 300',cat:'sport',move:'אוטומטי',size:42,metal:'steel',dial:'blue',strap:'rubber',price:1490,sale:0,stock:3,on:true,bezel:'#14284d',desc:'שעון צלילה עם בזל מסתובב חד־כיווני ועמידות למים 300 מטר.'},
+  {id:5,name:'שחר קלאסיק',cat:'classic',move:'קוורץ',size:39,metal:'gold',dial:'champ',strap:'black',price:1190,sale:0,stock:9,on:true,desc:'קלאסיקה דקה במיוחד לערב ולמשרד, אינדקסים מוזהבים בעבודת יד.'},
+  {id:6,name:'נובה ספורט',cat:'sport',move:'קוורץ',size:41,metal:'black',dial:'grey',strap:'rubber',price:790,sale:0,stock:0,on:true,desc:'קל, עמיד ונוח לאימון, עם רצועת גומי נושמת.'},
+  {id:7,name:'אטלס GMT',cat:'men',move:'אוטומטי GMT',size:41,metal:'steel',dial:'black',strap:'bracelet',price:2490,sale:2190,stock:4,on:true,bezel:'#8c1d18',desc:'מחוג אזור זמן שני לנוסעים תכופים, בזל דו־צבעי.'},
+  {id:8,name:'פרל',cat:'women',move:'קוורץ',size:30,metal:'gold',dial:'pearl',strap:'bracelet',price:1290,sale:0,stock:7,on:true,isNew:true,desc:'חוגת צדף טבעי ברקע זהב, צמיד עדין עם אבזם פרפר.'},
+  {id:9,name:'ורדן 38',cat:'classic',move:'אוטומטי',size:38,metal:'steel',dial:'white',strap:'navy',price:1350,sale:0,stock:11,on:true,desc:'חוגה לבנה עם ספרות רומיות ורצועת בד כחולה, אוטומטי עם גב שקוף.'}],
+ orders:[
+  {id:1048,name:'דנה לוי',city:'תל אביב',items:[[3,1]],total:790,status:'new',date:'2026-12-18'},
+  {id:1047,name:'יוסי כהן',city:'חיפה',items:[[1,1]],total:1590,status:'new',date:'2026-12-17'},
+  {id:1046,name:'מיכל אברהם',city:'ירושלים',items:[[8,1],[3,1]],total:2080,status:'ship',date:'2026-12-16'},
+  {id:1045,name:'רון שטרן',city:'רמת גן',items:[[7,1]],total:2190,status:'ship',date:'2026-12-15'},
+  {id:1044,name:'נועה פרץ',city:'באר שבע',items:[[5,1]],total:1190,status:'done',date:'2026-12-14'},
+  {id:1043,name:'אבי מזרחי',city:'נתניה',items:[[4,1]],total:1490,status:'done',date:'2026-12-13'},
+  {id:1042,name:'שירה גולן',city:'הרצליה',items:[[2,1]],total:2290,status:'done',date:'2026-12-12'},
+  {id:1041,name:'עומר דוד',city:'אשדוד',items:[[6,2]],total:1580,status:'cancel',date:'2026-12-12'}],
+ cart:[]
+});
+let S;try{S=JSON.parse(localStorage.getItem(K))||seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ils=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+const P=id=>S.products.find(p=>p.id==id);
+const eff=p=>p.sale>0&&p.sale<p.price?p.sale:p.price;
+let gid=0;
+
+/* ---------- watch drawing ---------- */
+function watch(p){
+ const g='w'+(gid++),m=METAL[p.metal]||METAL.steel,d=DIAL[p.dial]||DIAL.black;
+ const lightDial=['white','champ','pearl'].includes(p.dial);
+ const hand=lightDial?'#1d1d1f':'#f4f1ea',idx=lightDial?(p.metal==='steel'?'#5a6068':m[1]):'#e9e4d6';
+ let strap;
+ if(p.strap==='bracelet'||p.strap==='mesh'){
+  const links=[];const step=p.strap==='mesh'?6:14;
+  for(let y=0;y<92;y+=step){links.push(`<rect x="70" y="${y}" width="60" height="${step-1.5}" rx="2" fill="url(#${g}m)"/>`);links.push(`<rect x="70" y="${208+y}" width="60" height="${step-1.5}" rx="2" fill="url(#${g}m)"/>`)}
+  strap=links.join('');
+ }else{
+  const c=STRAPC[p.strap]||STRAPC.black;
+  strap=`<path d="M72 0h56v96H72z" fill="url(#${g}s)"/><path d="M72 204h56v96H72z" fill="url(#${g}s)"/>
+  <path d="M76 6v84M124 6v84M76 210v84M124 210v84" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"/>
+  ${p.strap==='rubber'?'<path d="M84 230h32M84 246h32M84 262h32M84 50h32M84 34h32" stroke="rgba(255,255,255,.12)" stroke-width="3"/>':''}
+  <rect x="80" y="262" width="40" height="5" rx="2" fill="${m[1]}"/>`;
+  strap=`<defs><linearGradient id="${g}s" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".5" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>`+strap;
+ }
+ const ticks=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,big=i%3===0,r1=big?36:40,r2=46;
+  return `<line x1="${100+Math.sin(a)*r1}" y1="${150-Math.cos(a)*r1}" x2="${100+Math.sin(a)*r2}" y2="${150-Math.cos(a)*r2}" stroke="${idx}" stroke-width="${big?4:2}" stroke-linecap="round"/>`}).join('');
+ const sub=p.chrono?[[100,128],[82,158],[118,158]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${idx}" stroke-width="1.2" opacity=".8"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-7}" stroke="${hand}" stroke-width="1.2"/>`).join(''):'';
+ const bez=p.bezel?`<circle cx="100" cy="150" r="58" fill="${p.bezel}"/>${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<circle cx="${100+Math.sin(a)*55}" cy="${150-Math.cos(a)*55}" r="${i===0?2.4:1.3}" fill="#fff" opacity=".85"/>`}).join('')}`:'';
+ return `<svg viewBox="0 0 200 300" role="img" aria-label="${esc(p.name)}">
+ <defs>
+  <linearGradient id="${g}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset="1" stop-color="${m[1]}"/></linearGradient>
+  <radialGradient id="${g}d" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${d[0]}"/><stop offset="1" stop-color="${d[1]}"/></radialGradient>
+  <linearGradient id="${g}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs>
+ ${strap}
+ <path d="M66 92h68l6 20H60zM60 188h80l-6 20H66z" fill="url(#${g}m)"/>
+ <rect x="160" y="141" width="11" height="18" rx="3" fill="url(#${g}m)"/>
+ <circle cx="100" cy="150" r="64" fill="url(#${g}m)"/>
+ <circle cx="100" cy="150" r="64" fill="none" stroke="rgba(0,0,0,.25)"/>
+ ${bez}
+ <circle cx="100" cy="150" r="${p.bezel?50:54}" fill="url(#${g}d)"/>
+ ${ticks}${sub}
+ ${p.chrono?'':`<text x="100" y="${p.bezel?123:120}" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="9" fill="${idx}">ORVANE</text>`}
+ ${p.dial!=='pearl'&&!p.chrono?`<rect x="126" y="145" width="12" height="10" rx="1.5" fill="${lightDial?'#fff':'#f4f1ea'}" stroke="${idx}" stroke-width=".6"/><text x="132" y="153" text-anchor="middle" font-size="7" font-family="Heebo" fill="#222">18</text>`:''}
+ <line x1="100" y1="150" x2="76" y2="133" stroke="${hand}" stroke-width="5" stroke-linecap="round"/>
+ <line x1="100" y1="150" x2="132" y2="122" stroke="${hand}" stroke-width="3.4" stroke-linecap="round"/>
+ <line x1="100" y1="162" x2="100" y2="104" stroke="${p.dial==='green'||p.dial==='blue'?'#e7c27a':'#c0392b'}" stroke-width="1.4" stroke-linecap="round" transform="rotate(200 100 150)"/>
+ <circle cx="100" cy="150" r="4" fill="${hand}"/>
+ <circle cx="100" cy="150" r="${p.bezel?50:54}" fill="url(#${g}g)"/>
+ </svg>`;
+}
+
+/* ---------- mode switch ---------- */
+function setMode(m){
+ const own=m==='owner';
+ $('shopView').hidden=own;$('ownerView').hidden=!own;
+ $('m-shop').setAttribute('aria-pressed',!own);$('m-owner').setAttribute('aria-pressed',own);
+ if(location.hash!=='#'+m)history.replaceState(null,'','#'+m);
+ own?renderOwner():renderShop();
+ scrollTo(0,0);
+}
+$('m-shop').onclick=()=>setMode('shop');
+$('m-owner').onclick=()=>setMode('owner');
+addEventListener('hashchange',()=>setMode(location.hash==='#owner'?'owner':'shop'));
+
+/* ---------- SHOP ---------- */
+let cat='all';
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)};
+const IC={
+ truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ back:'<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/>',
+ card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>'};
+function renderShop(){
+ const st=S.settings;
+ $('annText').textContent=st.ann;
+ $('heroTitle').textContent=st.title;$('heroSub').textContent=st.sub;
+ const f=P(st.feat)||S.products[0];
+ $('heroArt').innerHTML=watch(f);
+ $('heroTag').innerHTML=`${esc(f.name)}<b>${ils(eff(f))}</b>`;
+ $('trust').innerHTML=[['truck',`משלוח חינם מעל ${ils(st.free)}`],['shield','אחריות שנתיים'],['back','30 יום להחזרה'],['card','עד 6 תשלומים']]
+  .map(([i,t])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">${IC[i]}</svg>${t}</div>`).join('');
+ const catBtns=[['all','הכל'],...Object.entries(CATS)];
+ $('nav').innerHTML=catBtns.map(([k,v])=>`<button data-c="${k}" class="${k===cat?'on':''}">${v}</button>`).join('');
+ $('chips').innerHTML=catBtns.map(([k,v])=>`<button data-c="${k}" class="${k===cat?'on':''}">${v}</button>`).join('');
+ $('fcats').innerHTML=Object.values(CATS).map(v=>`<li>${v}</li>`).join('');
+ renderGrid();renderCart();
+}
+function renderGrid(){
+ const q=$('q').value.trim(),s=$('sort').value;
+ let list=S.products.filter(p=>p.on&&(cat==='all'||p.cat===cat)&&(!q||p.name.includes(q)||(METAL[p.metal][2]+DIAL[p.dial][2]+CATS[p.cat]+p.move).includes(q)));
+ if(s==='low')list.sort((a,b)=>eff(a)-eff(b));
+ if(s==='high')list.sort((a,b)=>eff(b)-eff(a));
+ if(s==='sale')list.sort((a,b)=>(b.sale>0)-(a.sale>0));
+ $('grid').innerHTML=list.length?list.map(p=>{
+  const off=p.sale>0&&p.sale<p.price?Math.round((1-p.sale/p.price)*100):0;
+  return `<article class="card" data-p="${p.id}" tabindex="0">
+   <div class="pic">${watch(p)}${off?`<span class="sale">‎-${off}%</span>`:p.isNew?'<span class="new">חדש</span>':''}${p.stock<=0?'<span class="out">אזל מהמלאי</span>':''}</div>
+   <div class="info"><h3>${esc(p.name)}</h3><small>${esc(p.move)} · ${p.size} מ״מ · ${METAL[p.metal][2]}</small>
+   <div class="price">${off?`<span class="now">${ils(p.sale)}</span><s>${ils(p.price)}</s>`:ils(p.price)}</div></div></article>`}).join('')
+  :'<div class="empty">לא נמצאו שעונים. נסו חיפוש אחר או קטגוריה אחרת.</div>';
+}
+function pickCat(c){cat=c;renderShop();$('catalog').scrollIntoView({behavior:'smooth'})}
+$('nav').onclick=$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b)pickCat(b.dataset.c)};
+$('q').oninput=renderGrid;$('sort').onchange=renderGrid;
+$('heroShop').onclick=()=>$('catalog').scrollIntoView({behavior:'smooth'});
+$('heroFeat').onclick=()=>openProduct(S.settings.feat);
+$('grid').onclick=e=>{const c=e.target.closest('[data-p]');if(c)openProduct(+c.dataset.p)};
+$('grid').onkeydown=e=>{if(e.key==='Enter'){const c=e.target.closest('[data-p]');if(c)openProduct(+c.dataset.p)}};
+$('news').onsubmit=e=>{e.preventDefault();if($('newsMail').value){toast('נרשמתם לעדכונים');$('newsMail').value=''}};
+
+const scrim=$('scrim');
+function openLayer(el){closeAll();el.classList.add('open');scrim.classList.add('open')}
+function closeAll(){document.querySelectorAll('.open').forEach(e=>e.classList.remove('open'))}
+scrim.onclick=closeAll;
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeAll()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+function openProduct(id){
+ const p=P(id);if(!p)return;
+ const off=p.sale>0&&p.sale<p.price;
+ $('pModal').innerHTML=`<header><span></span><button class="icon" data-close aria-label="סגירה">✕</button></header>
+ <div class="pd"><div class="pic">${watch(p)}</div><div>
+  <small style="color:var(--mute)">${CATS[p.cat]}</small><h2>${esc(p.name)}</h2>
+  <div class="price" style="font-size:24px">${off?`<span class="now">${ils(p.sale)}</span><s>${ils(p.price)}</s>`:ils(p.price)}</div>
+  <p>${esc(p.desc)}</p>
+  <dl><dt>מנגנון</dt><dd>${esc(p.move)}</dd><dt>קוטר</dt><dd>${p.size} מ״מ</dd><dt>קייס</dt><dd>${METAL[p.metal][2]}</dd><dt>חוגה</dt><dd>${DIAL[p.dial][2]}</dd><dt>רצועה</dt><dd>${STRAP[p.strap]}</dd>
+  <dt>מלאי</dt><dd>${p.stock>0?(p.stock<=5?`<span class="low">נותרו ${p.stock} בלבד</span>`:'במלאי, נשלח תוך יום עסקים'):'אזל מהמלאי'}</dd></dl>
+  <button class="btn dark" id="addBtn" ${p.stock>0?'':'disabled'} style="width:100%">${p.stock>0?'הוספה לעגלה':'אזל מהמלאי'}</button>
+  <p class="note">או ${ils(eff(p)/6)} × 6 תשלומים ללא ריבית</p>
+ </div></div>`;
+ openLayer($('pModal'));
+ const b=$('addBtn');if(b)b.onclick=()=>{addToCart(p.id);closeAll();openCart()};
+}
+function addToCart(id){
+ const p=P(id),l=S.cart.find(x=>x[0]===id);
+ if(l){if(l[1]<p.stock)l[1]++}else S.cart.push([id,1]);
+ save();renderCart();toast('נוסף לעגלה: '+p.name);
+}
+const cartTotal=()=>S.cart.reduce((s,[id,q])=>s+(P(id)?eff(P(id))*q:0),0);
+function renderCart(){
+ S.cart=S.cart.filter(([id])=>P(id));
+ $('cartCount').textContent=S.cart.reduce((s,l)=>s+l[1],0);
+ const t=cartTotal(),free=S.settings.free,ship=t>=free||!t?0:35;
+ $('lines').innerHTML=S.cart.length?S.cart.map(([id,q])=>{const p=P(id);return `<div class="line">${watch(p)}<div><b>${esc(p.name)}</b><div class="qty"><button data-dq="${id}" aria-label="פחות">−</button><span>${q}</span><button data-iq="${id}" aria-label="עוד">+</button></div></div><b>${ils(eff(p)*q)}</b></div>`}).join('')
+  :'<div class="empty">העגלה ריקה כרגע.</div>';
+ $('sum').innerHTML=S.cart.length?`
+  <div class="note">${t>=free?'קיבלתם משלוח חינם':`עוד ${ils(free-t)} למשלוח חינם`}</div><div class="prog"><i style="width:${Math.min(100,t/free*100)}%"></i></div>
+  <div class="row"><span>משלוח</span><span>${ship?ils(ship):'חינם'}</span></div>
+  <div class="row"><b>סה״כ</b><b>${ils(t+ship)}</b></div>
+  <button class="btn dark" id="toCo">לתשלום</button>`:'<button class="btn" data-close>להמשך קנייה</button>';
+ const c=$('toCo');if(c)c.onclick=()=>{$('coTotal').textContent='לתשלום: '+ils(t+ship);openLayer($('coModal'))};
+}
+function openCart(){renderCart();openLayer($('cart'))}
+$('openCart').onclick=openCart;
+$('lines').onclick=e=>{const i=e.target.dataset.iq,d=e.target.dataset.dq;
+ if(i){const l=S.cart.find(x=>x[0]==i);if(l[1]<P(i).stock)l[1]++}
+ if(d){const l=S.cart.find(x=>x[0]==d);l[1]--;if(!l[1])S.cart=S.cart.filter(x=>x!==l)}
+ save();renderCart()};
+$('coForm').onsubmit=e=>{
+ e.preventDefault();
+ const t=cartTotal(),ship=t>=S.settings.free?0:35;
+ const id=Math.max(...S.orders.map(o=>o.id),1000)+1;
+ const n=new Date(),date=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+ S.orders.unshift({id,name:$('coName').value,city:$('coCity').value,items:S.cart.map(l=>[...l]),total:t+ship,status:'new',date});
+ S.cart.forEach(([pid,q])=>{const p=P(pid);p.stock=Math.max(0,p.stock-q)});
+ S.cart=[];save();e.target.reset();closeAll();renderShop();
+ toast(`הזמנה #${id} התקבלה, תודה!`);
+};
+
+/* ---------- OWNER ---------- */
+let tab='dash';
+$('side').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;renderOwner()};
+function renderOwner(){
+ document.querySelectorAll('#side [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ ({dash,prods,orders,settings})[tab]();
+}
+const live=()=>S.orders.filter(o=>o.status!=='cancel');
+function dash(){
+ const L=live(),rev=L.reduce((s,o)=>s+o.total,0),openO=S.orders.filter(o=>o.status==='new').length;
+ const low=S.products.filter(p=>p.stock<=5);
+ const sold={};L.forEach(o=>o.items.forEach(([id,q])=>sold[id]=(sold[id]||0)+eff(P(id)||{price:0})*q));
+ const top=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?.[1]||1;
+ const days=[...new Set(S.orders.map(o=>o.date))].sort().slice(-7);
+ const byDay=days.map(d=>[d,L.filter(o=>o.date===d).reduce((s,o)=>s+o.total,0)]),dm=Math.max(...byDay.map(x=>x[1]),1);
+ const best=top[0]?P(top[0][0]):null;
+ $('main').innerHTML=`<header><div><h1>${best?`${esc(best.name)} מוביל במכירות`:'סקירת החנות'}</h1><div class="sub">${openO} הזמנות חדשות ממתינות למשלוח · ${low.length} מוצרים במלאי נמוך</div></div>
+  <button class="btn dark" id="goShop">צפייה בחנות</button></header>
+  <div class="kpis">
+   <div class="kpi hl"><span>הכנסות (ללא ביטולים)</span><b>${ils(rev)}</b></div>
+   <div class="kpi"><span>הזמנות</span><b>${L.length}</b></div>
+   <div class="kpi"><span>סל ממוצע</span><b>${ils(L.length?rev/L.length:0)}</b></div>
+   <div class="kpi"><span>ממתינות למשלוח</span><b>${openO}</b></div>
+  </div>
+  <div class="two">
+   <div class="panel"><h2>הכנסות לפי יום</h2><div class="days">${byDay.map(([d,v])=>`<div><span>${v?ils(v):''}</span><i style="height:${Math.max(4,v/dm*100)}%"></i>${d.slice(8)}/${d.slice(5,7)}</div>`).join('')}</div></div>
+   <div class="panel"><h2>המוכרים ביותר</h2><div class="bars">${top.map(([id,v])=>`<div class="r"><span>${esc(P(id)?.name||'')}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><b>${ils(v)}</b></div>`).join('')||'<p class="note">אין מכירות עדיין</p>'}</div></div>
+  </div>
+  <div class="panel"><h2>מלאי נמוך</h2>${low.length?`<div class="bars">${low.map(p=>`<div class="r"><span>${esc(p.name)}</span><div class="t"><i style="width:${p.stock/5*100}%;background:var(--red)"></i></div><b class="low">${p.stock} יח׳</b></div>`).join('')}</div>`:'<p class="note">כל המוצרים במלאי תקין</p>'}</div>
+  <p class="note">הנתונים בדוגמה זו הם לצורך הדגמה.</p>`;
+ $('goShop').onclick=()=>setMode('shop');
+}
+function prods(){
+ const opt=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}" ${k===v?'selected':''}>${Array.isArray(x)?x[2]:x}</option>`).join('');
+ $('main').innerHTML=`<header><div><h1>מוצרים</h1><div class="sub">${S.products.length} דגמים · ${S.products.filter(p=>p.on).length} מוצגים בחנות</div></div></header>
+ <div class="panel"><h2>הוספת שעון</h2>
+  <form id="addF" class="addf">
+   <label>שם<input id="nName" required placeholder="לדוגמה: קרונוס 41"></label>
+   <label>קטגוריה<select id="nCat">${opt(CATS)}</select></label>
+   <label>מנגנון<input id="nMove" value="אוטומטי"></label>
+   <label>קוטר (מ״מ)<input id="nSize" type="number" value="40" min="20" max="50"></label>
+   <label>קייס<select id="nMetal">${opt(METAL,'steel')}</select></label>
+   <label>חוגה<select id="nDial">${opt(DIAL,'green')}</select></label>
+   <label>רצועה<select id="nStrap">${opt(STRAP,'brown')}</select></label>
+   <label>מחיר ₪<input id="nPrice" type="number" required value="1200" min="0"></label>
+   <label>מחיר מבצע ₪<input id="nSale" type="number" value="0" min="0"></label>
+   <label>מלאי<input id="nStock" type="number" value="10" min="0"></label>
+   <label style="grid-column:1/-1">תיאור<textarea id="nDesc" rows="2">שעון חדש בקולקציה.</textarea></label>
+   <div class="preview" style="grid-column:1/-1"><div id="nPrev"></div><button class="btn dark">הוספה לחנות</button></div>
+  </form></div>
+ <div class="panel"><h2>כל המוצרים</h2><div class="scroll"><table class="stack"><thead><tr><th>מוצר</th><th>מחיר</th><th>מבצע</th><th>מלאי</th><th>מוצג</th><th>מוביל בבאנר</th><th></th></tr></thead><tbody>
+ ${S.products.map(p=>`<tr data-id="${p.id}"><td><div class="prodrow"><span class="thumb">${watch(p)}</span><div><b>${esc(p.name)}</b><br><small class="note">${CATS[p.cat]} · ${METAL[p.metal][2]}</small></div></div></td>
+  <td><input class="n" type="number" data-f="price" value="${p.price}" aria-label="מחיר"></td>
+  <td><input class="n" type="number" data-f="sale" value="${p.sale}" aria-label="מחיר מבצע"></td>
+  <td><input class="n ${p.stock<=5?'low':''}" type="number" data-f="stock" value="${p.stock}" aria-label="מלאי"></td>
+  <td><label class="sw"><input type="checkbox" data-f="on" ${p.on?'checked':''} aria-label="מוצג בחנות"><span></span></label></td>
+  <td><input type="radio" name="feat" data-f="feat" ${S.settings.feat===p.id?'checked':''} aria-label="שעון מוביל" style="width:22px;min-height:22px"></td>
+  <td><button class="del" data-del>מחיקה</button></td></tr>`).join('')}
+ </tbody></table></div><p class="note">שינויים נשמרים מיד ומופיעים במצב לקוח.</p></div>`;
+ const prev=()=>{$('nPrev').innerHTML=watch({name:$('nName').value||'תצוגה',metal:$('nMetal').value,dial:$('nDial').value,strap:$('nStrap').value})};
+ prev();['nMetal','nDial','nStrap','nName'].forEach(i=>$(i).addEventListener('input',prev));
+ $('addF').onsubmit=e=>{e.preventDefault();
+  const id=Math.max(0,...S.products.map(p=>p.id))+1;
+  S.products.push({id,name:$('nName').value,cat:$('nCat').value,move:$('nMove').value,size:+$('nSize').value,metal:$('nMetal').value,dial:$('nDial').value,strap:$('nStrap').value,price:+$('nPrice').value,sale:+$('nSale').value,stock:+$('nStock').value,on:true,isNew:true,desc:$('nDesc').value});
+  save();prods();toast('השעון נוסף לחנות')};
+ $('main').querySelector('tbody').addEventListener('change',e=>{
+  const tr=e.target.closest('tr'),p=P(tr.dataset.id),f=e.target.dataset.f;if(!f)return;
+  if(f==='on')p.on=e.target.checked;else if(f==='feat')S.settings.feat=p.id;else p[f]=Math.max(0,+e.target.value||0);
+  save();toast('נשמר');if(f==='stock')e.target.classList.toggle('low',p.stock<=5);
+ });
+ $('main').querySelector('tbody').addEventListener('click',e=>{
+  if(!e.target.closest('[data-del]'))return;const tr=e.target.closest('tr'),p=P(tr.dataset.id);
+  const b=e.target;if(b.dataset.sure){S.products=S.products.filter(x=>x!==p);if(S.settings.feat===p.id)S.settings.feat=S.products[0]?.id;save();prods();toast('המוצר נמחק')}
+  else{b.dataset.sure=1;b.textContent='בטוח?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='מחיקה'}},3000)}
+ });
+}
+let ofilter='all';
+function orders(){
+ const list=S.orders.filter(o=>ofilter==='all'||o.status===ofilter);
+ const cnt=k=>S.orders.filter(o=>k==='all'||o.status===k).length;
+ $('main').innerHTML=`<header><div><h1>הזמנות</h1><div class="sub">${cnt('new')} חדשות · ${cnt('ship')} בדרך ללקוח</div></div></header>
+ <div class="chips" id="ofil">${[['all','הכל'],...Object.entries(STATUS).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-o="${k}" class="${k===ofilter?'on':''}">${v} (${cnt(k)})</button>`).join('')}</div>
+ <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>מס׳</th><th>תאריך</th><th>לקוח</th><th>פריטים</th><th>סכום</th><th>סטטוס</th></tr></thead><tbody>
+ ${list.map(o=>`<tr><td>#${o.id}</td><td>${o.date.slice(8)}/${o.date.slice(5,7)}</td><td>${esc(o.name)}<br><small class="note">${esc(o.city)}</small></td>
+  <td>${o.items.map(([id,q])=>esc(P(id)?.name||'מוצר שנמחק')+(q>1?` ×${q}`:'')).join(', ')}</td><td><b>${ils(o.total)}</b></td>
+  <td><select data-oid="${o.id}" aria-label="סטטוס">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===o.status?'selected':''}>${v[0]}</option>`).join('')}</select>
+  <span class="pill ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span></td></tr>`).join('')||'<tr><td colspan="6" class="note">אין הזמנות בסטטוס הזה</td></tr>'}
+ </tbody></table></div></div>`;
+ $('ofil').onclick=e=>{const b=e.target.closest('[data-o]');if(b){ofilter=b.dataset.o;orders()}};
+ $('main').querySelector('tbody').onchange=e=>{const o=S.orders.find(x=>x.id==e.target.dataset.oid);if(o){o.status=e.target.value;save();orders();toast(`הזמנה #${o.id}: ${STATUS[o.status][0]}`)}};
+}
+function settings(){
+ const st=S.settings;
+ $('main').innerHTML=`<header><div><h1>הגדרות חנות</h1><div class="sub">הטקסטים שהלקוחות רואים בראש האתר</div></div></header>
+ <div class="panel"><form id="setF" class="form" style="padding:0">
+  <label class="full">פס הודעה עליון<input id="sAnn" value="${esc(st.ann)}"></label>
+  <label class="full">כותרת ראשית<input id="sTitle" value="${esc(st.title)}"></label>
+  <label class="full">תת־כותרת<textarea id="sSub" rows="2">${esc(st.sub)}</textarea></label>
+  <label>סף משלוח חינם ₪<input id="sFree" type="number" min="0" value="${st.free}"></label>
+  <label>שעון מוביל בבאנר<select id="sFeat">${S.products.map(p=>`<option value="${p.id}" ${p.id===st.feat?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+  <div class="full" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn dark">שמירה</button><button type="button" class="btn ghost" id="reset">איפוס נתוני הדוגמה</button></div>
+ </form></div>`;
+ $('setF').onsubmit=e=>{e.preventDefault();Object.assign(st,{ann:$('sAnn').value,title:$('sTitle').value,sub:$('sSub').value,free:+$('sFree').value||0,feat:+$('sFeat').value});save();toast('ההגדרות נשמרו')};
+ $('reset').onclick=e=>{const b=e.target;if(b.dataset.sure){S=seed();save();settings();toast('הנתונים אופסו')}else{b.dataset.sure=1;b.textContent='לחצו שוב לאישור'}};
+}
+
+addEventListener('claude:export',e=>e.detail.setRows('#grid',S.products.filter(p=>p.on).map(p=>({'שם':p.name,'קטגוריה':CATS[p.cat],'מחיר':ils(eff(p)),'מלאי':p.stock}))));
+setMode(location.hash==='#owner'?'owner':'shop');
+}
+</script>
+</body>
+</html>
